@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KDB EXTREME Detailing – демо сайт</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+:root{
+  --bg:#0b0c0f; --bg2:#121419; --card:#171a21; --line:#262a33;
+  --text:#eef0f4; --muted:#9aa1ad; --accent:#ff3b2f; --accent2:#ff7a1a;
+  --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+
+/* demo ribbon */
+.demo{background:repeating-linear-gradient(45deg,#ffcc00,#ffcc00 12px,#111 12px,#111 24px);padding:3px 0}
+.demo p{background:#111;color:#ffcc00;text-align:center;font-size:13px;padding:6px 10px;font-weight:600;letter-spacing:.2px}
+
+/* nav */
+header{position:sticky;top:0;z-index:20;background:rgba(11,12,15,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-weight:900;font-size:20px;letter-spacing:1px}
+.logo span{color:var(--accent)}
+.logo small{display:block;font-size:10px;letter-spacing:4px;color:var(--muted);font-weight:600;margin-top:-4px}
+nav ul{display:flex;gap:26px;list-style:none;font-size:14px;color:var(--muted)}
+nav ul a:hover{color:var(--text)}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-weight:700;padding:12px 22px;border-radius:999px;font-size:15px;border:0;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(255,59,47,.35)}
+.btn.ghost{background:transparent;border:1px solid #3a3f4a}
+@media(max-width:820px){nav ul{display:none}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:110px 0 90px}
+.hero:before{content:"";position:absolute;inset:-40%;background:
+  radial-gradient(closest-side at 70% 40%,rgba(255,59,47,.22),transparent 70%),
+  radial-gradient(closest-side at 20% 80%,rgba(255,122,26,.12),transparent 70%);}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);border:1px solid var(--line);padding:6px 12px;border-radius:999px;margin-bottom:22px}
+.tag b{color:#ffc23d}
+h1{font-size:clamp(36px,5.4vw,62px);line-height:1.05;font-weight:900;letter-spacing:-1px}
+h1 em{font-style:normal;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{color:var(--muted);font-size:18px;margin:22px 0 32px;max-width:520px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.car{aspect-ratio:4/3;border-radius:22px;background:
+  radial-gradient(120% 60% at 50% 110%,#000 30%,transparent 60%),
+  linear-gradient(160deg,#20242d,#0d0f13);border:1px solid var(--line);position:relative;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.car svg{position:absolute;left:6%;right:6%;bottom:16%;width:88%}
+.shine{position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.14) 45%,transparent 55%);animation:sweep 4.5s infinite}
+@keyframes sweep{0%{transform:translateX(-80%)}60%,100%{transform:translateX(80%)}}
+.stats{display:flex;gap:34px;margin-top:40px}
+.stats div b{display:block;font-size:26px}
+.stats div span{font-size:13px;color:var(--muted)}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.hero{padding:70px 0}}
+
+section{padding:90px 0}
+.alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.head{text-align:center;max-width:640px;margin:0 auto 50px}
+.kicker{color:var(--accent);font-weight:700;font-size:13px;letter-spacing:3px;text-transform:uppercase}
+h2{font-size:clamp(28px,3.6vw,42px);line-height:1.15;margin:10px 0 12px;font-weight:800}
+.head p{color:var(--muted)}
+
+/* services */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:900px){.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;transition:border-color .2s,transform .2s}
+.svc:hover{border-color:#ff3b2f66;transform:translateY(-4px)}
+.ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:#ff3b2f1a;color:var(--accent);font-size:22px;margin-bottom:16px}
+.svc h3{font-size:19px;margin-bottom:8px}
+.svc p{color:var(--muted);font-size:15px}
+.price{margin-top:16px;font-weight:800;font-size:18px}
+.price small{color:var(--muted);font-weight:500;font-size:13px}
+
+/* before/after */
+.ba-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+@media(max-width:800px){.ba-grid{grid-template-columns:1fr}}
+.ba{position:relative;aspect-ratio:16/10;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);user-select:none;--pos:50%}
+.ba .layer{position:absolute;inset:0}
+.ba .after{clip-path:inset(0 0 0 var(--pos))}
+.ba .bar{position:absolute;top:0;bottom:0;left:var(--pos);width:3px;background:#fff;transform:translateX(-50%)}
+.ba .knob{position:absolute;top:50%;left:var(--pos);transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font-weight:900;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize}
+.lbl{position:absolute;top:12px;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:rgba(0,0,0,.6)}
+.lbl.l{left:12px}.lbl.r{right:12px;background:var(--accent)}
+.cap{margin-top:10px;color:var(--muted);font-size:14px}
+/* generated paint surfaces */
+.dull{background:
+  radial-gradient(circle at 20% 30%,rgba(255,255,255,.05) 0 2px,transparent 3px) 0 0/18px 18px,
+  repeating-radial-gradient(circle at 60% 40%,rgba(255,255,255,.06) 0 1px,transparent 2px 9px),
+  linear-gradient(160deg,#3b3f47,#24272d)}
+.gloss{background:
+  linear-gradient(115deg,transparent 30%,rgba(255,255,255,.35) 42%,transparent 50%),
+  radial-gradient(80% 60% at 70% 20%,rgba(255,255,255,.18),transparent 60%),
+  linear-gradient(160deg,#0f1a2e,#020409)}
+.dull.red{background:
+  repeating-radial-gradient(circle at 40% 60%,rgba(255,255,255,.07) 0 1px,transparent 2px 7px),
+  linear-gradient(160deg,#6a2a27,#3b1715)}
+.gloss.red{background:
+  linear-gradient(115deg,transparent 30%,rgba(255,255,255,.4) 42%,transparent 50%),
+  radial-gradient(80% 60% at 30% 20%,rgba(255,255,255,.2),transparent 60%),
+  linear-gradient(160deg,#c3170f,#4a0300)}
+.note{font-size:13px;color:#ffcc00;text-align:center;margin-top:24px}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:s}
+@media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+.step{padding:26px;border-left:2px solid var(--accent);background:var(--card);border-radius:0 var(--radius) var(--radius) 0}
+.step:before{counter-increment:s;content:"0" counter(s);font-weight:900;font-size:30px;color:#ff3b2f55}
+.step h4{margin:6px 0}
+.step p{color:var(--muted);font-size:14px}
+
+/* reviews */
+.rating{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap}
+.rating .big{font-size:64px;font-weight:900;line-height:1}
+.stars{color:#ffc23d;font-size:26px;letter-spacing:3px}
+.ph{border:1px dashed #3a3f4a;border-radius:var(--radius);padding:24px;color:var(--muted);text-align:center;margin-top:30px}
+
+/* booking */
+.book{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+@media(max-width:900px){.book{grid-template-columns:1fr}}
+form{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px;display:grid;gap:16px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{font-size:13px;color:var(--muted);display:grid;gap:6px}
+input,select,textarea{background:#0f1116;border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--text);font:inherit;font-size:15px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
+.slots{display:flex;flex-wrap:wrap;gap:8px}
+.slots button{background:#0f1116;border:1px solid var(--line);color:var(--text);padding:8px 14px;border-radius:999px;cursor:pointer;font:inherit;font-size:14px}
+.slots button.on{background:var(--accent);border-color:var(--accent)}
+.ok{display:none;background:#11331f;border:1px solid #1f7a45;color:#8ff0b5;padding:14px;border-radius:10px;font-size:14px}
+.info li{list-style:none;display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.info li b{display:block}
+.info li span{color:var(--muted);font-size:14px}
+.map{margin-top:22px;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);aspect-ratio:16/10}
+.map iframe{width:100%;height:100%;border:0;filter:grayscale(1) invert(.9) contrast(.9)}
+
+html,body{overflow-x:hidden}
+.book>*,.hero .wrap>*,form label{min-width:0}
+input,select,textarea{width:100%;min-width:0}
+@media(max-width:560px){
+  .row{grid-template-columns:1fr}
+  .stats{gap:22px}
+  .nav .btn{padding:10px 16px;font-size:14px}
+  .hero{padding:50px 0 60px}
+  section{padding:64px 0}
+  .demo p{font-size:12px}
+}
+footer{padding:40px 0;color:var(--muted);font-size:13px;text-align:center;border-top:1px solid var(--line)}
+.fab{position:fixed;right:18px;bottom:18px;z-index:30;display:flex;gap:10px}
+.fab a{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:22px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.fab .call{background:linear-gradient(135deg,var(--accent),var(--accent2))}
+.fab .vb{background:#7360f2}
+</style>
+</head>
+<body>
+
+<div class="demo"><p>ДЕМО: примерен сайт, изготвен само за преглед от KDB EXTREME Detailing. Цените, снимките и текстовете са примерни и ще се сменят с вашите.</p></div>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo">KDB <span>EXTREME</span><small>DETAILING</small></a>
+    <nav><ul>
+      <li><a href="#services">Услуги</a></li>
+      <li><a href="#gallery">Преди / След</a></li>
+      <li><a href="#process">Процес</a></li>
+      <li><a href="#reviews">Отзиви</a></li>
+      <li><a href="#book">Контакти</a></li>
+    </ul></nav>
+    <a href="#book" class="btn">Запази час</a>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="tag"><b>★ 5,0</b> в Google · София, ул. „Митрополит Авксентий Велешки“ 59</div>
+      <h1>Колата ви. <em>По-добре от нова.</em></h1>
+      <p class="lead">Професионален детайлинг в София: корекция на лака, керамична защита, дълбоко почистване на интериора. Запишете час онлайн за 30 секунди.</p>
+      <div class="cta">
+        <a href="#book" class="btn">Запази час онлайн</a>
+        <a href="tel:+359898453131" class="btn ghost">📞 089 845 3131</a>
+      </div>
+      <div class="stats">
+        <div><b>5,0 ★</b><span>оценка в Google</span></div>
+        <div><b>24/7</b><span>онлайн записване</span></div>
+        <div><b>Viber</b><span>бърз отговор</span></div>
+      </div>
+    </div>
+    <div class="car">
+      <svg viewBox="0 0 600 220" fill="none" aria-hidden="true">
+        <defs><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5a3c"/><stop offset="1" stop-color="#7a0c06"/></linearGradient></defs>
+        <path d="M40 150 Q45 110 110 100 L190 60 Q230 42 300 42 L380 44 Q430 48 470 80 L520 104 Q568 114 566 150 L566 162 Q566 172 554 172 L52 172 Q38 172 40 160Z" fill="url(#b)"/>
+        <path d="M205 66 Q235 52 300 52 L372 54 Q410 58 440 84 L210 90Z" fill="#0b0d12" opacity=".85"/>
+        <path d="M120 112 L540 118" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>
+        <circle cx="150" cy="172" r="36" fill="#0a0a0a"/><circle cx="150" cy="172" r="20" fill="#2a2d33"/>
+        <circle cx="462" cy="172" r="36" fill="#0a0a0a"/><circle cx="462" cy="172" r="20" fill="#2a2d33"/>
+        <rect x="540" y="122" width="22" height="8" rx="4" fill="#ffe7a1"/>
+      </svg>
+      <div class="shine"></div>
+    </div>
+  </div>
+</section>
+
+<section id="services" class="alt">
+  <div class="wrap">
+    <div class="head">
+      <div class="kicker">Услуги и цени</div>
+      <h2>Всичко за блясъка на колата ви</h2>
+      <p>Цените са примерни. Точната цена зависи от размера и състоянието на автомобила. Ще я получите след оглед.</p>
+    </div>
+    <div class="grid">
+      <div class="svc"><div class="ico">✦</div><h3>Корекция на лака</h3><p>Едно- или двустъпково полиране, което маха драскотини, холограми и матовост.</p><div class="price">от 250 € <small>/ примерно</small></div></div>
+      <div class="svc"><div class="ico">◆</div><h3>Керамично покритие</h3><p>Дълготрайна защита и дълбок блясък. Водата и мръсотията просто се отмиват.</p><div class="price">от 400 € <small>/ примерно</small></div></div>
+      <div class="svc"><div class="ico">❖</div><h3>Интериорен детайлинг</h3><p>Пране на седалки и мокет, почистване и подхранване на кожа, озониране.</p><div class="price">от 120 € <small>/ примерно</small></div></div>
+      <div class="svc"><div class="ico">◉</div><h3>Полиране на фарове</h3><p>Възстановяване на прозрачността и UV защита за по-добра видимост нощем.</p><div class="price">от 40 € <small>/ примерно</small></div></div>
+      <div class="svc"><div class="ico">▣</div><h3>PPF защитно фолио</h3><p>Прозрачно фолио срещу камъчета и драскотини по предния край или цялата кола.</p><div class="price">по запитване</div></div>
+      <div class="svc"><div class="ico">✚</div><h3>Пакет „Extreme“</h3><p>Пълен комплекс: външно и вътрешно почистване, корекция на лака и керамика.</p><div class="price">от 600 € <small>/ примерно</small></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="wrap">
+    <div class="head">
+      <div class="kicker">Галерия</div>
+      <h2>Преди / След</h2>
+      <p>Плъзнете разделителя, за да видите разликата. Тук ще бъдат вашите реални снимки.</p>
+    </div>
+    <div class="ba-grid">
+      <div>
+        <div class="ba">
+          <div class="layer dull"></div>
+          <div class="layer after gloss"></div>
+          <span class="lbl l">ПРЕДИ</span><span class="lbl r">СЛЕД</span>
+          <div class="bar"></div><div class="knob">⇆</div>
+          <input type="range" min="0" max="100" value="50" aria-label="Преди и след">
+        </div>
+        <div class="cap">Корекция на лака + керамика · черен металик</div>
+      </div>
+      <div>
+        <div class="ba">
+          <div class="layer dull red"></div>
+          <div class="layer after gloss red"></div>
+          <span class="lbl l">ПРЕДИ</span><span class="lbl r">СЛЕД</span>
+          <div class="bar"></div><div class="knob">⇆</div>
+          <input type="range" min="0" max="100" value="50" aria-label="Преди и след">
+        </div>
+        <div class="cap">Двустъпково полиране · червен лак</div>
+      </div>
+    </div>
+    <p class="note">Демо: картинките са илюстрации. В истинския сайт ще са снимки от вашия Instagram.</p>
+  </div>
+</section>
+
+<section id="process" class="alt">
+  <div class="wrap">
+    <div class="head"><div class="kicker">Как работим</div><h2>4 стъпки до перфектен резултат</h2></div>
+    <div class="steps">
+      <div class="step"><h4>Запазвате час</h4><p>Онлайн или по телефона, когато ви е удобно.</p></div>
+      <div class="step"><h4>Оглед</h4><p>Проверяваме лака и състоянието и казваме точната цена.</p></div>
+      <div class="step"><h4>Детайлинг</h4><p>Работим ръчно, с професионални препарати.</p></div>
+      <div class="step"><h4>Предаване</h4><p>Взимате колата и съвети как да я поддържате.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="wrap">
+    <div class="head"><div class="kicker">Отзиви</div><h2>Клиентите ни дават 5 звезди</h2></div>
+    <div class="rating">
+      <div class="big">5,0</div>
+      <div><div class="stars">★★★★★</div><div style="color:var(--muted)">средна оценка в Google</div></div>
+    </div>
+    <div class="ph">Тук ще се показват истинските ви отзиви от Google, автоматично и винаги актуални.</div>
+  </div>
+</section>
+
+<section id="book" class="alt">
+  <div class="wrap book">
+    <div>
+      <div class="kicker">Онлайн записване</div>
+      <h2>Запазете час</h2>
+      <p style="color:var(--muted);margin-bottom:10px">Изберете услуга, ден и час. Ще ви потвърдим по телефона или във Viber.</p>
+      <ul class="info">
+        <li>📍<div><b>Адрес</b><span>ул. „Митрополит Авксентий Велешки“ 59, София</span></div></li>
+        <li>📞<div><b>Телефон / Viber</b><span><a href="tel:+359898453131">089 845 3131</a></span></div></li>
+        <li>🕘<div><b>Работно време</b><span>пон.–съб. (ще добавим вашето точно работно време)</span></div></li>
+        <li>📸<div><b>Instagram</b><span>Последните ви проекти ще се показват тук</span></div></li>
+      </ul>
+      <div class="map"><iframe loading="lazy" title="Карта" src="https://www.google.com/maps?q=%D1%83%D0%BB.+%D0%9C%D0%B8%D1%82%D1%80%D0%BE%D0%BF%D0%BE%D0%BB%D0%B8%D1%82+%D0%90%D0%B2%D0%BA%D1%81%D0%B5%D0%BD%D1%82%D0%B8%D0%B9+%D0%92%D0%B5%D0%BB%D0%B5%D1%88%D0%BA%D0%B8+59+%D0%A1%D0%BE%D1%84%D0%B8%D1%8F&output=embed"></iframe></div>
+    </div>
+    <form id="f" onsubmit="return false">
+      <label>Услуга
+        <select required>
+          <option>Корекция на лака</option><option>Керамично покритие</option><option>Интериорен детайлинг</option>
+          <option>Полиране на фарове</option><option>PPF защитно фолио</option><option>Пакет „Extreme“</option><option>Не съм сигурен – искам консултация</option>
+        </select>
+      </label>
+      <div class="row">
+        <label>Дата<input type="date" id="d" required></label>
+        <label>Марка и модел<input placeholder="напр. BMW 320d" required></label>
+      </div>
+      <label>Свободни часове
+        <div class="slots" id="slots"><button type="button">09:00</button><button type="button" class="on">10:30</button><button type="button">12:00</button><button type="button">14:00</button><button type="button">16:30</button></div>
+      </label>
+      <div class="row">
+        <label>Име<input placeholder="Вашето име" required></label>
+        <label>Телефон<input type="tel" placeholder="08X XXX XXXX" required></label>
+      </div>
+      <label>Бележка (по желание)<textarea rows="3" placeholder="Напр. драскотина на задната врата"></textarea></label>
+      <button class="btn" id="go">Изпрати заявка</button>
+      <div class="ok" id="ok">✓ Това е демо, затова заявката не се изпраща. В истинския сайт ще получавате всяка заявка веднага във Viber и по имейл.</div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  © KDB EXTREME Detailing · София<br>
+  Демо версия, изготвена за преглед. Не е официалният сайт на бизнеса.
+</footer>
+
+<div class="fab">
+  <a class="vb" href="viber://chat?number=%2B359898453131" title="Viber">💬</a>
+  <a class="call" href="tel:+359898453131" title="Обади се">📞</a>
+</div>
+
+<script>
+document.querySelectorAll('.ba').forEach(b=>{const r=b.querySelector('input');const set=()=>b.style.setProperty('--pos',r.value+'%');r.addEventListener('input',set);set();});
+document.querySelectorAll('#slots button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#slots button').forEach(x=>x.classList.remove('on'));b.classList.add('on')});
+const d=document.getElementById('d');const t=new Date();t.setDate(t.getDate()+1);d.min=t.toISOString().slice(0,10);d.value=d.min;
+document.getElementById('go').onclick=()=>{const f=document.getElementById('f');if(f.reportValidity()){document.getElementById('ok').style.display='block';}};
+</script>
+</body>
+</html>
